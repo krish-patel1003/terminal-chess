@@ -724,7 +724,7 @@ int main()
                 {
 
                     system("CLS");
-                        cout<<" This game is developed by : "<<endl<<endl<<"DHRUVAM ZAVERI";
+                        cout<<" This game is developed by : "<<endl<<endl<<"Krish Patel";
                         cout<<"\nDo u want to go back to menu again(1=yes/2=no):";
                         cin>>ch1;
                         if(ch1==1)
@@ -757,3 +757,4 @@ int main()
     }while(ch1==1);
     return 0;
 }
+
