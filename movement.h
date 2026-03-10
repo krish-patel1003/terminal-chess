@@ -2,9 +2,9 @@
 using namespace std;
 int pawn1move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10])
 {
-    if(r_initial==3)    //Here internally we are adding 2 to the coordinates therefore this line means r_initial==1
+    if(r_initial<=3)    //Here internally we are adding 2 to the coordinates therefore this line means r_initial==1
     {
-        if(r_final==r_initial+1 && a[r_initial+1][c_initial]==' ' && c_final==c_initial)
+        if((r_final==r_initial+1 || r_final==r_initial-1) && a[r_initial+1][c_initial]==' ' && c_final==c_initial)
         {
             swap(a[r_initial][c_initial],a[r_final][c_final]);
             return 1;
@@ -12,7 +12,7 @@ int pawn1move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10]
 
         //The below line of code takes care of the two step movement of the pawn at the starting of the game
 
-        else if(r_final==r_initial+2 && a[r_initial+1][c_initial]==' ' && c_final==c_initial && a[r_initial+2][c_initial]==' ' )
+        else if(r_final==r_initial+2 && c_final==c_initial && a[r_initial+2][c_initial]==' ' )
         {
             swap(a[r_initial][c_initial],a[r_final][c_final]);
             return 1;
@@ -88,6 +88,7 @@ int rook1move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10]
                     c=1;
                 }
             }
+            c=0;
         }
         else if(r_final<r_initial)
         {
@@ -129,7 +130,7 @@ int rook1move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10]
     line then the earlier declared variables rook_r and rook_c  on addition/subtraction with the initial co-ordinates will
     be equal to the final co-ordinates entered*/
 
-    if(c==0)
+    if(c=0)
     {
         if( ((r_initial==r_final && c_final != c_initial) || (c_initial==c_final && r_final != r_initial)) && a[r_final][c_final]==' ')
         {
@@ -245,7 +246,7 @@ int knight1move(int r_initial,int c_initial,int r_final,int c_final,char a[10][1
 using namespace std;
 int bishop1move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10])
 {
-    int flag=0;
+    static int flag=0;
     if(r_initial<r_final &&  c_initial<c_final)
     {
         for(int i=1 ; r_final > (r_initial+i) && c_final >(c_initial+i) ; i++)
@@ -362,9 +363,9 @@ int king1move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10]
             cout<<"CASTLING NOT POSSIBLE"<< endl;
         }
     }
-    else if(a[r_initial][c_initial]=='k')
+    else if(a[r_initial][c_initial]='k')
     {
-        if(abs(r_final-r_initial)==1 || abs(c_initial-c_final)==1)
+        if(abs(r_final-r_initial)<=1 || abs(c_initial-c_final)<=2)
         {
             if(a[r_final][c_final]==' ')
             {

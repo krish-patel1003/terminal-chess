@@ -22,7 +22,7 @@ char a[10][10]={{' ',' ','0','1','2','3','4','5','6','7'},
 
 int player_no=0;
 int flag=0,c=0,d=0,i,j;
-int check=0;
+int check=1;
 
 class player
 {
@@ -40,8 +40,8 @@ class player
 
                     /*the following addition is done to the co-ordinates as the co-ordinates entered by the user will be short by 2 units as
                     on the screen the board is denoted as a 8x8 matrix but is in turn a 10x10 matrix*/
-                    r_initial=int(e-48);
-                    r_final=int(c-48);
+                    r_initial=int(c-48);
+                    r_final=int(e-48);
                     c_initial=int(b-48);
                     c_final=int(d-48);
 
@@ -63,7 +63,7 @@ class player
 
               bool check_input()
               {
-                    if((r_initial >=2 &&  r_initial <=9) && (c_initial >=2 &&  c_initial <=9) && (r_final >=2 &&  r_final <=9) && (c_final >=2 &&  c_final <=9))
+                  if((r_initial >=2 &&  r_initial <=10) && (c_initial >=1 &&  c_initial <=10) && (r_final >=2 &&  r_final <=10) && (c_final >=1 &&  c_final <=10))
                     {
                         if(player_no==1 && ::check==0 && (a[r_initial][c_initial]=='p' || a[r_initial][c_initial]=='b' || a[r_initial][c_initial]=='q' || a[r_initial][c_initial]=='k' ||
                            a[r_initial][c_initial]=='r' || a[r_initial][c_initial]=='n'))
@@ -128,7 +128,7 @@ public:
          r_initial=p1.r_initial;
          c_initial=p1.c_initial;
          r_final=p1.r_final;
-         c_final=p1.c_final;
+            c_final=p1.c_initial;
     }
 
     int apply_logic()
@@ -141,7 +141,7 @@ public:
                 {
                  case 'p':
                     {
-                        if(pawn1move(r_initial,c_initial,r_final,c_final,a)==1)
+                        if(pawn2move(r_initial,c_initial,r_final,c_final,a)==1)
                         {
                             return true;
                         }
@@ -226,7 +226,7 @@ public:
                  default:
                     {
                         cout << "This piece can't be accessed by you." << endl;
-                        break;
+                        return true;
                     }
                 }
                 break;
@@ -323,7 +323,7 @@ public:
                         default:
                           {
                                 cout << "This piece can't be accessed by you." << endl;
-                                break;
+                              return true;
                           }
                     }
                     break;
@@ -359,7 +359,7 @@ public:
                             {
                                 for(int j=c_final-1;j<=c_final+1;j++)
                                 {
-                                    if((i!=r_final || j!=c_final) && ((i>=2 && j>=2) && (i<=10 && j<=10)))
+                                    if((i!=r_final && j!=c_final) && ((i>=2 && j>=2) && (i<=10 && j<=10)))
                                     {
                                         if(a[i][j]=='K')
                                         {
@@ -560,7 +560,7 @@ class print : public logic
         for(int i=0;i<10;i++)
         {
             cout << "\t\t\t\t\t   ";
-             for(int j=0;j<10 ;j++)
+             for(int j=0;j<9 ;j++)
              {
                   cout << a[i][j] <<"  " ;
              }
@@ -612,6 +612,7 @@ int main()
                             cout  << "PLAYER 2 WINS " << endl << endl;
                             exit(0);
                         }
+                        check=0;
                         ::player_no=1;
                         if(p1.input())
                         {
@@ -660,7 +661,9 @@ int main()
                                 cout  << "PLAYER 1 WINS " << endl << endl;
                                 exit(0);
                             }
+                        check=0;
                         ::player_no=2;
+                        ::player_no=1;
                         if(p2.input())
                         {
                             l.setvalue(p2);

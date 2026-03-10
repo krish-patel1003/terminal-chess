@@ -5,7 +5,7 @@ int checkpawn2(int r_initial,int c_initial,int r_final,int c_final,char a[10][10
     //The pawn can only check the king in only two ways i.e firstly the king should be diagonally below the pawn's final position to the left
     //or to the right eg. (r_final,c_final)=(2,1) and the enemy king should be at either (3,0) or (3,2)
 
-    if(a[r_final-1][c_final-1] =='k' || a[r_final-1][c_final+1] =='k')
+    if(a[r_final+1][c_final-1] =='k' || a[r_final+1][c_final+1] =='k')
     {
         return 1;
     }
@@ -124,7 +124,7 @@ int checkrook2(int r_initial,int c_initial,int r_final,int c_final,char a[10][10
 {
     int king_row=0,king_col=0,i,j;
 
-    for(i=2;i<=10;i++)
+    for(i=3;i<=10;i++)
     {
         for(j=2;j<=10;j++)
         {
