@@ -10,7 +10,7 @@ int checkpawn1(int r_initial,int c_initial,int r_final,int c_final,char a[10][10
     //or to the right eg. (r_final,c_final)=(2,1) and the enemy king should be at either (3,0) or (3,2)
     //if this condition is true than the function returns true i.e. 1 else false i.e. 0
 
-    if(a[r_final+1][c_final+1] =='K' || a[r_final+1][c_final-1] =='K')
+    if(a[r_final-1][c_final+1] =='K' || a[r_final-1][c_final-1] =='K')
     {
         return 1;
     }
@@ -147,9 +147,9 @@ int checkrook1(int r_initial,int c_initial,int r_final,int c_final,char a[10][10
 
     int king_row=0,king_col=0,i,j;
 
-    for(i=2;i<=10;i++)
+    for(i=2;i<=9;i++)
     {
-        for(j=2;j<=10;j++)
+        for(j=2;j<=9;j++)
         {
             if(a[i][j]=='K')
             {

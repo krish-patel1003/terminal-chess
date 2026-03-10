@@ -13,7 +13,7 @@ assigned value 9, which is all the 8 movement direction of king and the tile occ
 
 int check_checkmate(char a[10][10])
 {
-    int possible_moves=9;
+    int possible_moves=8;
     int i,j,king_row=0,king_col=0;
     int temp_row=0,temp_col=0;
     int team=0,bound=0;
@@ -58,7 +58,7 @@ int check_checkmate(char a[10][10])
     {
         for(j=king_col-1;j<=king_col+1;j++)
         {
-            if((i>=2 || j>=2) && (i<=9 || j<=9))      //if the position under consideration is under bounds or not is checked here.
+            if((i>=2 && j>=2) && (i<=9 && j<=9))      //if the position under consideration is under bounds or not is checked here.
             {
                 if((a[i][j]=='p' || a[i][j]=='b' || a[i][j]=='r' || a[i][j]=='n' || a[i][j]=='q'))
                 {
@@ -211,5 +211,5 @@ int check_checkmate(char a[10][10])
             }
         }
     }
-    return possible_moves;
+    return possible_moves-1;
 }

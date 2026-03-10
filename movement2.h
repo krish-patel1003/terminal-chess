@@ -2,14 +2,14 @@
 using namespace std;
 int pawn2move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10])
 {
-    if(r_initial==8)
+    if(r_initial>=8)
     {
         if(r_final==r_initial-1 && a[r_initial-1][c_initial]==' ' && c_final==c_initial)
         {
             swap(a[r_initial][c_initial],a[r_final][c_final]);
             return 1;
         }
-        else if(r_final==r_initial-2 && a[r_initial-2][c_initial]==' ' && c_final==c_initial && a[r_initial-1][c_initial]==' ')
+        else if(r_final==r_initial-2 && a[r_initial-2][c_initial]==' ' && c_final==c_initial)
         {
             swap(a[r_initial][c_initial],a[r_final][c_final]);
             return 1;
@@ -122,6 +122,7 @@ int rook2move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10]
 
                         if(c==0)
                         {
+                            c=1;
                             if( ((r_initial==r_final && c_final != c_initial) || (c_initial==c_final && r_final != r_initial)) &&
                                 a[r_final][c_final]==' ')
                             {
@@ -335,7 +336,7 @@ int king2move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10]
     }
     else if(a[r_initial][c_initial]=='K')
     {
-        if(abs(r_final-r_initial)==1 || abs(c_initial-c_final)==1)
+        if(abs(r_final-r_initial)<=2 || abs(c_initial-c_final)<=1)
         {
             if(a[r_final][c_final]==' ')
             {
@@ -351,7 +352,7 @@ int king2move(int r_initial,int c_initial,int r_final,int c_final,char a[10][10]
             }
             else
             {
-                see_move=2;
+                see_move=1;
             }
         }
     }
